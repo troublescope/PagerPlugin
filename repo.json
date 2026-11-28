@@ -1,0 +1,9 @@
+{
+  "name": "PagerOne",
+  "description": "PagerOne Cloudstream3 extensions repository for streaming providers.",
+  "iconUrl": "https://raw.githubusercontent.com/troublescope/PagerPlugin/main/asset/logo.png",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/plugins.json"
+  ]
+}
