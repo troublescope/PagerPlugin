@@ -10,7 +10,8 @@ All notable changes to PagerOne providers and repository configuration are docum
 - Telegram community link (`https://t.me/deltaDiscuss`) in `README.md`.
 
 ### Changed
-- **PaheProvider**: Fixed `listNodes()` selector priority (`article.item-list` before `li.timeline-post`), fixed `getMainPage()` pagination, and extended `mainPage` to 12 categories.
+- **PaheProvider**: Fixed `listNodes()` selector priority (`article.item-list` before `li.timeline-post`), fixed `getMainPage()` pagination, switched `TV Shows` to `/category/tv-drama`, removed `TV Pack`, and bumped version to `2`.
+- **PusatFilmProvider**: Fixed `getMainPage()` pagination format (`/page/$page` instead of `&page=$page`) so scrolling loads next pages instead of looping page 1, and bumped version to `2`.
 - **NimegamiProvider**: Updated `mainPage` and `getMainPage()` to use working SSR endpoints (`/anime/`, `/`, `/category/action/`) and switched `search()` to `/api/anime-search/`.
 - **CI (`build.yml`)**: Switched `builds` branch committer identity from `actions@github.com` to `Troublescope` and added public docs sync to `troublescope/PagerPlugin`.
 
