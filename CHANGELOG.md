@@ -4,6 +4,7 @@ All notable changes to PagerOne providers and repository configuration are docum
 
 ## [2026-11-29]
 ### Added
+- **KissJAVProvider**: Added `https://kissjav.li` provider with paginated categories, search, `flashvars` base64 MP4 extraction, and `SubtitleCat` subtitle lookup.
 - **MissAVProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`MissAV`), configured for `https://missav.ws` with Indonesian (`/id/`) endpoints, `surrit.com` M3U8 extraction, and `SubtitleCat` subtitle lookup.
 - `.agent/rules/cloudstream-provider-standards.md` defining CloudStream provider standards and documentation rules.
 - `PROVIDERS.md` separating the full provider list from `README.md`.

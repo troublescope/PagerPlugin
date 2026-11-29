@@ -3,7 +3,7 @@
   <h1>PagerOne</h1>
   <p>Modular Cloudstream3 extensions repository for Indonesian streaming providers.</p>
   <p>
-    <img src="https://img.shields.io/badge/Providers-26-000000?style=flat-square" alt="Providers" />
+    <img src="https://img.shields.io/badge/Providers-27-000000?style=flat-square" alt="Providers" />
     <img src="https://img.shields.io/badge/Cloudstream3-Extensions-000000?style=flat-square" alt="Cloudstream3" />
     <img src="https://img.shields.io/badge/Language-ID-000000?style=flat-square" alt="Language ID" />
   </p>
@@ -29,7 +29,7 @@ https://raw.githubusercontent.com/troublescope/PagerPlugin/main/repo.json
 
 ## Providers
 
-See the full list of **26 active providers** in **[PROVIDERS.md](PROVIDERS.md)** and recent updates in **[CHANGELOG.md](CHANGELOG.md)**.
+See the full list of **27 active providers** in **[PROVIDERS.md](PROVIDERS.md)** and recent updates in **[CHANGELOG.md](CHANGELOG.md)**.
 
 ---
 
