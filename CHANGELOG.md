@@ -4,6 +4,7 @@ All notable changes to PagerOne providers and repository configuration are docum
 
 ## [2026-11-29]
 ### Added
+- **AnimeXinProvider**: Added `https://animexin.dev` donghua/anime provider extending `BaseAnimeStream` from `:common`.
 - **SpankBangProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`SpankBang`), configured for `https://spankbang.com` with curated `mainPage` sections, fixed search pagination, MP4/M3U8 extraction, and `SubtitleCat` lookup.
 - **HotLeakProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`HotLeak`), configured for `https://hotleak.vip` with English creator `mainPage` tabs, batched episode loading, and `TvSeries` playback.
 - **SexTBProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`SexTB`), configured for `https://sextb.net` with expanded `mainPage` sections (Latest Updates, New Releases, Most Viewed, Most Liked, English Subtitle, Uncensored, Uncensored Leaked, Amateur, Reducing Mosaic), fixed query-param pagination, `F4Stream` extraction, and `SubtitleCat` lookup.

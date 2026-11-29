@@ -1,6 +1,6 @@
 # PagerOne Providers
 
-Total active providers: **31**
+Total active providers: **32**
 
 ## Anime & Donghua
 
@@ -9,6 +9,7 @@ Total active providers: **31**
 | **AnichinProvider** | `id` | `Anime`, `AnimeMovie` |
 | **AnimasuProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
 | **AnimeIndoProvider** | `id` | `Anime`, `AnimeMovie`, `OVA`, `Movie` |
+| **AnimeXinProvider** | `id` | `Anime`, `AnimeMovie` |
 | **CA3DProvider** | `id` | `Anime`, `AnimeMovie` |
 | **DonghubProvider** | `id` | `Anime`, `AnimeMovie` |
 | **KuramanimeProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
