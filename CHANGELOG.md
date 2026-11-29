@@ -4,6 +4,7 @@ All notable changes to PagerOne providers and repository configuration are docum
 
 ## [2026-11-29]
 ### Added
+- **MissAVProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`MissAV`), configured for `https://missav.ws` with Indonesian (`/id/`) endpoints, `surrit.com` M3U8 extraction, and `SubtitleCat` subtitle lookup.
 - `.agent/rules/cloudstream-provider-standards.md` defining CloudStream provider standards and documentation rules.
 - `PROVIDERS.md` separating the full provider list from `README.md`.
 - `docs/index.html` for GitHub Pages (`troublescope.github.io/PagerPlugin/`) CloudStream3 one-click install redirect.
