@@ -4,6 +4,8 @@ All notable changes to PagerOne providers and repository configuration are docum
 
 ## [2026-11-29]
 ### Added
+- **`:common`**: Added `Odysee` extractor (`odysee.com` / `player.odycdn.com`) and VidHide mirror extractors (`vidhidepro.com`, `vidhidevip.com`, `vidhidepre.com`, `dhtpre.com`, `peytonepre.com`, `smoothpre.com`, `movearnpre.com`) in `registerAnimeExtractors()`, plus `Playmogo` registration.
+- **CinejoyProvider**: Added `https://cinejoy.pk` movie and TV series provider with TMDB catalog/search/metadata, `lumen-gate-v2` (`api2.wing.st`) encrypted stream resolution, multi-server playback, and WebVTT subtitles.
 - **AnimeXinProvider**: Added `https://animexin.dev` donghua/anime provider extending `BaseAnimeStream` from `:common`.
 - **SpankBangProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`SpankBang`), configured for `https://spankbang.com` with curated `mainPage` sections, fixed search pagination, MP4/M3U8 extraction, and `SubtitleCat` lookup.
 - **HotLeakProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`HotLeak`), configured for `https://hotleak.vip` with English creator `mainPage` tabs, batched episode loading, and `TvSeries` playback.
@@ -18,6 +20,7 @@ All notable changes to PagerOne providers and repository configuration are docum
 - Telegram community link (`https://t.me/deltaDiscuss`) in `README.md`.
 
 ### Changed
+- **AnichinProvider & AnimeXinProvider**: Fixed Odysee, VidHide mirror, and Playmogo unpacking in `BaseAnimeStream` (`isPrimaryPlaybackHost` now preserves server labels) and `VideoCandidateUtils`; registered `registerAnimeExtractors()` in `AnimeXinPlugin`; bumped versions (`AnichinProvider` v5, `AnimeXinProvider` v2).
 - **MissAVProvider & KissJAVProvider**: Refactored to reuse `SubtitleCatHelper` from `:common`, bumped versions to `2`.
 - **PaheProvider**: Fixed `listNodes()` selector priority (`article.item-list` before `li.timeline-post`), fixed `getMainPage()` pagination, switched `TV Shows` to `/category/tv-drama`, removed `TV Pack`, and bumped version to `2`.
 - **PusatFilmProvider**: Fixed `getMainPage()` pagination format (`/page/$page` instead of `&page=$page`) so scrolling loads next pages instead of looping page 1, and bumped version to `2`.

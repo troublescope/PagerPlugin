@@ -1,6 +1,6 @@
 # PagerOne Providers
 
-Total active providers: **32**
+Total active providers: **33**
 
 ## Anime & Donghua
 
@@ -26,6 +26,7 @@ Total active providers: **32**
 | :--- | :--- | :--- |
 | **ArrowTVProvider** | `id` | `Movie`, `TvSeries` |
 | **BlurayUFRProvider** | `id` | `Movie`, `TvSeries` |
+| **CinejoyProvider** | `en` | `Movie`, `TvSeries` |
 | **DramaIdProvider** | `id` | `AsianDrama`, `Movie` |
 | **GfyMultimedxProvider** | `id` | `Movie`, `TvSeries`, `Anime` |
 | **IdlixProvider** | `id` | `Movie`, `TvSeries` |
