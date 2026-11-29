@@ -21,6 +21,7 @@ All notable changes to PagerOne providers and repository configuration are docum
 
 ### Changed
 - **AnichinProvider & AnimeXinProvider**: Fixed Odysee, VidHide mirror, and Playmogo unpacking in `BaseAnimeStream` (`isPrimaryPlaybackHost` now preserves server labels) and `VideoCandidateUtils`; registered `registerAnimeExtractors()` in `AnimeXinPlugin`; bumped versions (`AnichinProvider` v5, `AnimeXinProvider` v2).
+- **`:common` & Anime Providers**: Added `CommonUtils.labeledCallback` and wired it into `BaseAnimeStream`, `DonghubProvider`, `SokujaProvider`, and `OtakudesuProvider` so `loadExtractor` links preserve server/subtitle labels (e.g. EN Sub vs ID Sub) without duplicate or placeholder names; bumped versions (`AnichinProvider` v6, `AnimeXinProvider` v3, `DonghubProvider` v2, `SokujaProvider` v2, `OtakudesuProvider` v2).
 - **CinejoyProvider**: Added streaming provider `mainPage` sections (Netflix, Prime Video, Disney+, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll) via TMDB `with_watch_providers` and bumped version to `2`.
 - **MissAVProvider & KissJAVProvider**: Refactored to reuse `SubtitleCatHelper` from `:common`, bumped versions to `2`.
 - **PaheProvider**: Fixed `listNodes()` selector priority (`article.item-list` before `li.timeline-post`), fixed `getMainPage()` pagination, switched `TV Shows` to `/category/tv-drama`, removed `TV Pack`, and bumped version to `2`.
