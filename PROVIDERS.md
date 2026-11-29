@@ -1,6 +1,6 @@
 # PagerOne Providers
 
-Total active providers: **27**
+Total active providers: **31**
 
 ## Anime & Donghua
 
@@ -39,7 +39,11 @@ Total active providers: **27**
 | Provider | Language | Types |
 | :--- | :--- | :--- |
 | **HanimeProvider** | `id` | `NSFW` |
+| **HotLeakProvider** | `en` | `NSFW` |
+| **JavtifulProvider** | `en` | `NSFW` |
 | **KissJAVProvider** | `id` | `NSFW` |
 | **MissAVProvider** | `id` | `NSFW` |
 | **NekopoiProvider** | `id` | `NSFW` |
 | **SemiRebahinProvider** | `id` | `NSFW` |
+| **SexTBProvider** | `en` | `NSFW` |
+| **SpankBangProvider** | `en` | `NSFW` |

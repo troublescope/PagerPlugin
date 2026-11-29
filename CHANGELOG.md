@@ -4,6 +4,11 @@ All notable changes to PagerOne providers and repository configuration are docum
 
 ## [2026-11-29]
 ### Added
+- **SpankBangProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`SpankBang`), configured for `https://spankbang.com` with curated `mainPage` sections, fixed search pagination, MP4/M3U8 extraction, and `SubtitleCat` lookup.
+- **HotLeakProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`HotLeak`), configured for `https://hotleak.vip` with English creator `mainPage` tabs, batched episode loading, and `TvSeries` playback.
+- **SexTBProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`SexTB`), configured for `https://sextb.net` with expanded `mainPage` sections (Latest Updates, New Releases, Most Viewed, Most Liked, English Subtitle, Uncensored, Uncensored Leaked, Amateur, Reducing Mosaic), fixed query-param pagination, `F4Stream` extraction, and `SubtitleCat` lookup.
+- **JavtifulProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`Javtiful`), configured for `https://javtiful.com` with curated `mainPage` sections, ticket-based playback API, and `SubtitleCat` lookup.
+- **`:common`**: Added shared `SubtitleCatHelper`, `CommonUtils.DESKTOP_USER_AGENT`, `CommonUtils.browserHeaders()`, and `Element.firstImageUrl()`.
 - **KissJAVProvider**: Added `https://kissjav.li` provider with paginated categories, search, `flashvars` base64 MP4 extraction, and `SubtitleCat` subtitle lookup.
 - **MissAVProvider**: Ported from `Kraptor123/Cs-GizliKeyif` (`MissAV`), configured for `https://missav.ws` with Indonesian (`/id/`) endpoints, `surrit.com` M3U8 extraction, and `SubtitleCat` subtitle lookup.
 - `.agent/rules/cloudstream-provider-standards.md` defining CloudStream provider standards and documentation rules.
@@ -12,6 +17,7 @@ All notable changes to PagerOne providers and repository configuration are docum
 - Telegram community link (`https://t.me/deltaDiscuss`) in `README.md`.
 
 ### Changed
+- **MissAVProvider & KissJAVProvider**: Refactored to reuse `SubtitleCatHelper` from `:common`, bumped versions to `2`.
 - **PaheProvider**: Fixed `listNodes()` selector priority (`article.item-list` before `li.timeline-post`), fixed `getMainPage()` pagination, switched `TV Shows` to `/category/tv-drama`, removed `TV Pack`, and bumped version to `2`.
 - **PusatFilmProvider**: Fixed `getMainPage()` pagination format (`/page/$page` instead of `&page=$page`) so scrolling loads next pages instead of looping page 1, and bumped version to `2`.
 - **NimegamiProvider**: Updated `mainPage` and `getMainPage()` to use working SSR endpoints (`/anime/`, `/`, `/category/action/`) and switched `search()` to `/api/anime-search/`.
