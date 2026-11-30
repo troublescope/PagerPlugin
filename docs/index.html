@@ -280,9 +280,6 @@
     var initial = params.get("repo") === "nsfw" ? "nsfw" : "regular";
     setFlavor(initial);
 
-    // Best-effort auto-redirect; browsers may require a user tap on the button above.
-    try { window.location.replace(repos[initial].deepLink); } catch (e) {}
-
     function copyRepoUrl(btn) {
       var text = document.getElementById("repo-url").textContent;
       function done() {
