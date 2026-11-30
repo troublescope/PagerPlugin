@@ -1,0 +1,9 @@
+{
+  "name": "PagerOne NSFW",
+  "description": "PagerOne Cloudstream3 NSFW extensions repository.",
+  "iconUrl": "https://raw.githubusercontent.com/troublescope/PagerPlugin/main/asset/logo.png",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/plugins-nsfw.json"
+  ]
+}
