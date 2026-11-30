@@ -15,6 +15,7 @@
       color-scheme: dark;
       --bg: #000000;
       --surface: #000000;
+      --surface-2: #0a0a0a;
       --line: #1c1c1c;
       --text: #ffffff;
       --muted: #8c8c8c;
@@ -22,50 +23,70 @@
       --accent-ink: #000000;
       --accent-soft: rgba(255, 255, 255, 0.08);
     }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      background: var(--bg);
+    }
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding:
+        max(24px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
       background:
-        radial-gradient(55% 40% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%),
+        radial-gradient(65% 35% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%),
         var(--bg);
       color: var(--text);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .card {
       width: 100%;
       max-width: 440px;
-      padding: 40px 28px 28px;
+      min-width: 0;
+      padding: 36px 26px 26px;
       text-align: center;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 32px;
-      animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .info-card {
+      max-width: 640px;
+      padding: 22px;
+      text-align: left;
+      animation-delay: 0.06s;
     }
     @keyframes rise {
-      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
       to   { opacity: 1; transform: none; }
     }
 
     /* Logo */
     .logo {
       position: relative;
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 22px;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
       display: grid;
       place-items: center;
-      border-radius: 28px;
+      border-radius: 26px;
       background: #000;
       border: 1px solid var(--line);
       color: var(--text);
-      font-size: 2.6rem;
+      font-size: 2.4rem;
       font-weight: 800;
       overflow: hidden;
     }
@@ -78,8 +99,8 @@
     }
 
     h1 {
-      margin: 0 0 10px;
-      font-size: 2rem;
+      margin: 0 0 8px;
+      font-size: 1.9rem;
       font-weight: 800;
       letter-spacing: -0.03em;
     }
@@ -87,31 +108,32 @@
       margin: 0 auto 22px;
       max-width: 32ch;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1.55;
     }
 
-    /* Segmented flavor toggle */
+    /* Segmented toggle */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4px;
       padding: 4px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 999px;
     }
     .tab {
-      padding: 9px 12px;
+      padding: 10px 12px;
       background: transparent;
       color: var(--muted);
       border: 0;
       border-radius: 999px;
       font: inherit;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       cursor: pointer;
+      touch-action: manipulation;
       transition: background 0.15s ease, color 0.15s ease;
     }
     .tab:hover { color: var(--text); }
@@ -120,39 +142,42 @@
       color: var(--text);
     }
 
-    /* Pill button — same shape language as the PagerOne navbar */
+    /* Pill button */
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 16px 22px;
+      padding: 15px 20px;
       background: var(--accent);
       color: var(--accent-ink);
       font: inherit;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.96rem;
       text-decoration: none;
       border-radius: 999px;
       box-shadow: 0 0 40px rgba(255, 255, 255, 0.12);
+      touch-action: manipulation;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .btn:hover { transform: translateY(-1px); box-shadow: 0 0 56px rgba(255, 255, 255, 0.2); }
     .btn:active { transform: scale(0.98); }
-    .btn svg { width: 20px; height: 20px; }
+    .btn svg { width: 19px; height: 19px; flex: none; }
 
     .divider {
-      margin: 22px 0 14px;
+      margin: 20px 0 12px;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      line-height: 1.4;
     }
 
     .url-box {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 6px 6px 18px;
+      min-width: 0;
+      padding: 6px 6px 6px 16px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -165,12 +190,12 @@
       white-space: nowrap;
       text-align: left;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: #d4d4d4;
     }
     .copy-btn {
       flex: none;
-      padding: 9px 16px;
+      padding: 9px 15px;
       background: var(--accent-soft);
       color: var(--text);
       border: 0;
@@ -179,6 +204,7 @@
       font-weight: 700;
       font-size: 0.8rem;
       cursor: pointer;
+      touch-action: manipulation;
       transition: background 0.15s ease, color 0.15s ease;
     }
     .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
@@ -189,8 +215,8 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-top: 26px;
-      padding-top: 22px;
+      margin-top: 22px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
     }
     .links a {
@@ -201,13 +227,196 @@
       font-weight: 500;
       border: 1px solid var(--line);
       border-radius: 999px;
+      touch-action: manipulation;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
     .links a:hover { color: var(--text); border-color: #555; }
 
-    a:focus-visible, button:focus-visible {
+    /* Providers & Changelog panel */
+    .info-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .info-header .tabs {
+      margin-bottom: 0;
+      min-width: 220px;
+      flex: 1;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: #444; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .status-msg {
+      margin: 12px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .cat-title {
+      margin: 18px 0 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cat-title:first-child { margin-top: 4px; }
+
+    .provider-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .provider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      min-width: 0;
+    }
+    .provider-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
+      flex: none;
+      max-width: 58%;
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: #d4d4d4;
+      white-space: nowrap;
+    }
+    .badge.lang {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .badge.nsfw {
+      background: rgba(255, 90, 90, 0.14);
+      color: #ff8a8a;
+    }
+
+    /* Changelog styles */
+    .cl-date {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .cl-date:first-child { margin-top: 4px; }
+    .cl-group {
+      margin: 12px 0 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .cl-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cl-list li {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #d4d4d4;
+      overflow-wrap: anywhere;
+    }
+    .cl-list li strong { color: var(--text); }
+    .cl-list li code {
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78em;
+      color: #ededed;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 3px;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding:
+          max(14px, env(safe-area-inset-top))
+          max(12px, env(safe-area-inset-right))
+          max(22px, env(safe-area-inset-bottom))
+          max(12px, env(safe-area-inset-left));
+        gap: 12px;
+      }
+      .card {
+        padding: 26px 18px 20px;
+        border-radius: 24px;
+      }
+      .info-card {
+        padding: 18px 14px;
+      }
+      .logo {
+        width: 78px;
+        height: 78px;
+        border-radius: 22px;
+        margin-bottom: 14px;
+        font-size: 2rem;
+      }
+      h1 { font-size: 1.6rem; }
+      .lead { font-size: 0.88rem; margin-bottom: 18px; }
+      .btn { padding: 14px 16px; font-size: 0.92rem; }
+      .provider-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .badges {
+        justify-content: flex-start;
+        max-width: 100%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -250,15 +459,34 @@
     </nav>
   </main>
 
+  <section class="card info-card" aria-label="Providers and Changelog">
+    <div class="info-header">
+      <div class="tabs" role="tablist" aria-label="Documentation sections">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-info="providers" onclick="setInfoTab('providers')">Providers <span id="provider-count"></span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-info="changelog" onclick="setInfoTab('changelog')">Changelog</button>
+      </div>
+    </div>
+
+    <div class="panel active" id="panel-providers" role="tabpanel">
+      <input class="search-input" id="provider-search" type="search" placeholder="Filter providers..." aria-label="Filter providers" oninput="filterProviders(this.value)" />
+      <div id="providers-content"><p class="status-msg">Loading providers...</p></div>
+    </div>
+
+    <div class="panel" id="panel-changelog" role="tabpanel">
+      <div id="changelog-content"><p class="status-msg">Loading changelog...</p></div>
+    </div>
+  </section>
+
   <script>
+    var RAW_BASE = "https://raw.githubusercontent.com/troublescope/PagerPlugin/main/";
     var repos = {
       regular: {
-        url: "https://raw.githubusercontent.com/troublescope/PagerPlugin/main/repo.json",
+        url: RAW_BASE + "repo.json",
         deepLink: "cloudstreamrepo://raw.githubusercontent.com/troublescope/PagerPlugin/main/repo.json",
         label: "Install Regular in CloudStream3"
       },
       nsfw: {
-        url: "https://raw.githubusercontent.com/troublescope/PagerPlugin/main/repo-nsfw.json",
+        url: RAW_BASE + "repo-nsfw.json",
         deepLink: "cloudstreamrepo://raw.githubusercontent.com/troublescope/PagerPlugin/main/repo-nsfw.json",
         label: "Install NSFW in CloudStream3"
       }
@@ -269,16 +497,25 @@
       document.getElementById("install-btn").href = cfg.deepLink;
       document.getElementById("install-label").textContent = cfg.label;
       document.getElementById("repo-url").textContent = cfg.url;
-      document.querySelectorAll(".tab").forEach(function (btn) {
+      document.querySelectorAll("[data-flavor]").forEach(function (btn) {
         var active = btn.getAttribute("data-flavor") === flavor;
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-selected", active ? "true" : "false");
       });
     }
 
+    function setInfoTab(tab) {
+      document.querySelectorAll("[data-info]").forEach(function (btn) {
+        var active = btn.getAttribute("data-info") === tab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.getElementById("panel-providers").classList.toggle("active", tab === "providers");
+      document.getElementById("panel-changelog").classList.toggle("active", tab === "changelog");
+    }
+
     var params = new URLSearchParams(window.location.search);
-    var initial = params.get("repo") === "nsfw" ? "nsfw" : "regular";
-    setFlavor(initial);
+    setFlavor(params.get("repo") === "nsfw" ? "nsfw" : "regular");
 
     function copyRepoUrl(btn) {
       var text = document.getElementById("repo-url").textContent;
@@ -291,9 +528,155 @@
         }, 1500);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done);
+        navigator.clipboard.writeText(text).then(done, fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
       }
     }
+
+    function esc(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatInline(md) {
+      var s = esc(md);
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return s;
+    }
+
+    var parsedCategories = [];
+
+    function renderProviders(query) {
+      var container = document.getElementById("providers-content");
+      var q = (query || "").trim().toLowerCase();
+      var html = "";
+      var visibleCount = 0;
+
+      parsedCategories.forEach(function (cat) {
+        var items = cat.items.filter(function (item) {
+          if (!q) return true;
+          return (
+            item.name.toLowerCase().indexOf(q) !== -1 ||
+            item.lang.toLowerCase().indexOf(q) !== -1 ||
+            item.types.join(" ").toLowerCase().indexOf(q) !== -1 ||
+            cat.title.toLowerCase().indexOf(q) !== -1
+          );
+        });
+        if (!items.length) return;
+        visibleCount += items.length;
+        html += '<div class="cat-title"><span>' + esc(cat.title) + '</span><span>' + items.length + '</span></div>';
+        html += '<div class="provider-list">';
+        items.forEach(function (item) {
+          html += '<div class="provider-row">';
+          html += '<span class="provider-name">' + esc(item.name) + '</span>';
+          html += '<div class="badges">';
+          html += '<span class="badge lang">' + esc(item.lang) + '</span>';
+          item.types.forEach(function (t) {
+            var cls = t === "NSFW" ? "badge nsfw" : "badge";
+            html += '<span class="' + cls + '">' + esc(t) + '</span>';
+          });
+          html += '</div></div>';
+        });
+        html += '</div>';
+      });
+
+      container.innerHTML = visibleCount ? html : '<p class="status-msg">No matching providers.</p>';
+    }
+
+    function filterProviders(val) {
+      renderProviders(val);
+    }
+
+    function loadProviders() {
+      fetch(RAW_BASE + "PROVIDERS.md")
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (md) {
+          var cats = [];
+          var current = null;
+          var total = 0;
+          md.split(/\r?\n/).forEach(function (line) {
+            var h2 = line.match(/^##\s+(.+)/);
+            if (h2) {
+              current = { title: h2[1].trim(), items: [] };
+              cats.push(current);
+              return;
+            }
+            if (!current || !line.startsWith("|")) return;
+            var cols = line.split("|").map(function (c) { return c.trim(); }).filter(Boolean);
+            if (cols.length < 3) return;
+            if (cols[0] === "Provider" || cols[0].indexOf("---") !== -1) return;
+            var name = cols[0].replace(/\*\*/g, "").trim();
+            var lang = cols[1].replace(/`/g, "").trim();
+            var types = cols[2].split(",").map(function (t) { return t.replace(/`/g, "").trim(); }).filter(Boolean);
+            current.items.push({ name: name, lang: lang, types: types });
+            total++;
+          });
+          parsedCategories = cats;
+          document.getElementById("provider-count").textContent = "(" + total + ")";
+          renderProviders("");
+        })
+        .catch(function () {
+          document.getElementById("providers-content").innerHTML =
+            '<p class="status-msg">Could not load providers. <a href="https://github.com/troublescope/PagerPlugin/blob/main/PROVIDERS.md" style="color:#fff">View on GitHub</a></p>';
+        });
+    }
+
+    function loadChangelog() {
+      fetch(RAW_BASE + "CHANGELOG.md")
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (md) {
+          var html = "";
+          var inList = false;
+          function closeList() {
+            if (inList) { html += "</ul>"; inList = false; }
+          }
+          md.split(/\r?\n/).forEach(function (line) {
+            var h2 = line.match(/^##\s+\[?([^\]]+)\]?/);
+            if (h2) {
+              closeList();
+              html += '<h2 class="cl-date">' + esc(h2[1].trim()) + '</h2>';
+              return;
+            }
+            var h3 = line.match(/^###\s+(.+)/);
+            if (h3) {
+              closeList();
+              html += '<h3 class="cl-group">' + esc(h3[1].trim()) + '</h3>';
+              return;
+            }
+            var li = line.match(/^-\s+(.+)/);
+            if (li) {
+              if (!inList) { html += '<ul class="cl-list">'; inList = true; }
+              html += '<li>' + formatInline(li[1]) + '</li>';
+            }
+          });
+          closeList();
+          document.getElementById("changelog-content").innerHTML =
+            html || '<p class="status-msg">No changelog entries found.</p>';
+        })
+        .catch(function () {
+          document.getElementById("changelog-content").innerHTML =
+            '<p class="status-msg">Could not load changelog. <a href="https://github.com/troublescope/PagerPlugin/blob/main/CHANGELOG.md" style="color:#fff">View on GitHub</a></p>';
+        });
+    }
+
+    loadProviders();
+    loadChangelog();
   </script>
 </body>
 </html>
