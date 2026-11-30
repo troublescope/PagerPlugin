@@ -10,6 +10,7 @@ All notable changes to PagerOne providers and repository configuration are docum
 - **CinejoyProvider**: Added HLS master playlist audio track detection & language badges (`EN Dub`, `JA Orig`, etc.), normalized subtitle language labels, relaxed embed check, and bumped version to `5`.
 - **GfyMultimedxProvider**: Fixed `getMainPage()` selector (`a.web-media-link`) to exclude hero CTA buttons, added `a.result-card` parsing in `search()`, deduplicated/sorted episodes, and bumped version to `2`.
 - **`:common` & Providers**: Populated `Episode.episode` (and `season` where applicable) and sorted episodes in `BaseAnimeStream`, `BaseDooPlay`, `AnichinProvider` (v7), `AnimeXinProvider` (v4), and `HotLeakProvider` (v2) so CloudStream3's **Next Episode** button works.
+- **`BaseAnimeStream` & `AnimeXinProvider`**: Prioritized `<option>` server labels, canonicalized Dailymotion URLs before candidate deduplication, and deduplicated emitted links by `(source, name, quality)` to prevent duplicate stream servers (`AnimeXinProvider` v5).
 - **Install Page (`docs/index.html`)**: Redesigned mobile-friendly layout with seamless `#050507` background matching the PagerOne logo, Regular/NSFW edition toggle, removed auto-redirect, and added collapsible **Providers** & **Changelog** sections.
 
 ### Removed
