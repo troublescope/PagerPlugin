@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#050507" />
   <meta name="description" content="Add the PagerOne repository to CloudStream3 in one tap." />
   <title>PagerOne — Install in CloudStream3</title>
-  <link rel="icon" href="asset/logo.png" />
+  <link rel="icon" href="https://raw.githubusercontent.com/troublescope/PagerPlugin/main/asset/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
-      --bg: #000000;
-      --surface: #000000;
-      --surface-2: #0a0a0a;
-      --line: #1c1c1c;
+      --bg: #050507;
+      --surface: #050507;
+      --surface-2: #0c0c10;
+      --line: #1b1b22;
       --text: #ffffff;
-      --muted: #8c8c8c;
+      --muted: #8c8c96;
       --accent: #ffffff;
-      --accent-ink: #000000;
+      --accent-ink: #050507;
       --accent-soft: rgba(255, 255, 255, 0.08);
     }
     * {
@@ -37,15 +37,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       padding:
         max(24px, env(safe-area-inset-top))
         max(16px, env(safe-area-inset-right))
         max(28px, env(safe-area-inset-bottom))
         max(16px, env(safe-area-inset-left));
-      background:
-        radial-gradient(65% 35% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -56,35 +54,28 @@
       width: 100%;
       max-width: 440px;
       min-width: 0;
-      padding: 36px 26px 26px;
+      padding: 34px 26px 24px;
       text-align: center;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 32px;
       animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
-    .info-card {
-      max-width: 640px;
-      padding: 22px;
-      text-align: left;
-      animation-delay: 0.06s;
-    }
     @keyframes rise {
       from { opacity: 0; transform: translateY(16px) scale(0.985); }
       to   { opacity: 1; transform: none; }
     }
 
-    /* Logo */
+    /* Seamless logo matching #050507 */
     .logo {
       position: relative;
       width: 96px;
       height: 96px;
-      margin: 0 auto 20px;
+      margin: 0 auto 16px;
       display: grid;
       place-items: center;
-      border-radius: 26px;
-      background: #000;
-      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
       color: var(--text);
       font-size: 2.4rem;
       font-weight: 800;
@@ -119,7 +110,7 @@
       gap: 4px;
       padding: 4px;
       margin-bottom: 16px;
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: 999px;
     }
@@ -157,11 +148,11 @@
       font-size: 0.96rem;
       text-decoration: none;
       border-radius: 999px;
-      box-shadow: 0 0 40px rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
       touch-action: manipulation;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 0 56px rgba(255, 255, 255, 0.2); }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 0 56px rgba(255, 255, 255, 0.18); }
     .btn:active { transform: scale(0.98); }
     .btn svg { width: 19px; height: 19px; flex: none; }
 
@@ -178,7 +169,7 @@
       gap: 8px;
       min-width: 0;
       padding: 6px 6px 6px 16px;
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: 999px;
     }
@@ -191,7 +182,7 @@
       text-align: left;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.73rem;
-      color: #d4d4d4;
+      color: #d4d4d8;
     }
     .copy-btn {
       flex: none;
@@ -232,98 +223,137 @@
     }
     .links a:hover { color: var(--text); border-color: #555; }
 
-    /* Providers & Changelog panel */
-    .info-header {
+    /* Collapsible accordions */
+    .accordion {
+      width: 100%;
+      max-width: 440px;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both;
+    }
+    .accordion > summary {
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
     }
-    .info-header .tabs {
-      margin-bottom: 0;
-      min-width: 220px;
-      flex: 1;
+    .accordion > summary::-webkit-details-marker { display: none; }
+    .acc-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
     }
+    .chev {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s ease;
+    }
+    .accordion[open] > summary .chev {
+      transform: rotate(180deg);
+    }
+    .acc-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--line);
+    }
+
     .search-input {
       width: 100%;
       padding: 10px 16px;
-      margin-bottom: 14px;
+      margin: 14px 0 10px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--line);
       border-radius: 999px;
       font: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       outline: none;
     }
     .search-input::placeholder { color: var(--muted); }
     .search-input:focus { border-color: #444; }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
-
     .status-msg {
-      margin: 12px 0;
+      margin: 14px 0 4px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       text-align: center;
     }
 
-    .cat-title {
-      margin: 18px 0 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+    /* Collapsible provider categories */
+    .cat-group {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .cat-group > summary {
+      list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 11px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
     }
-    .cat-title:first-child { margin-top: 4px; }
+    .cat-group > summary::-webkit-details-marker { display: none; }
+    .cat-group[open] > summary { color: var(--text); border-bottom: 1px solid var(--line); }
 
     .provider-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
     }
     .provider-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
       min-width: 0;
     }
+    .provider-row:first-child { border-top: 0; }
     .provider-name {
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      min-width: 0;
+      max-width: 100%;
     }
     .badges {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
       gap: 5px;
-      flex: none;
-      max-width: 58%;
+      max-width: 100%;
     }
     .badge {
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       background: var(--accent-soft);
-      color: #d4d4d4;
+      color: #d4d4d8;
       white-space: nowrap;
     }
     .badge.lang {
@@ -339,16 +369,15 @@
 
     /* Changelog styles */
     .cl-date {
-      margin: 18px 0 8px;
-      font-size: 1rem;
+      margin: 16px 0 8px;
+      font-size: 0.96rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
     }
-    .cl-date:first-child { margin-top: 4px; }
     .cl-group {
       margin: 12px 0 6px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -362,9 +391,9 @@
       gap: 8px;
     }
     .cl-list li {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       line-height: 1.5;
-      color: #d4d4d4;
+      color: #d4d4d8;
       overflow-wrap: anywhere;
     }
     .cl-list li strong { color: var(--text); }
@@ -377,7 +406,7 @@
       color: #ededed;
     }
 
-    a:focus-visible, button:focus-visible, input:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
@@ -389,39 +418,30 @@
           max(12px, env(safe-area-inset-right))
           max(22px, env(safe-area-inset-bottom))
           max(12px, env(safe-area-inset-left));
-        gap: 12px;
+        gap: 10px;
       }
       .card {
         padding: 26px 18px 20px;
         border-radius: 24px;
       }
-      .info-card {
-        padding: 18px 14px;
-      }
+      .accordion { border-radius: 18px; }
+      .accordion > summary { padding: 14px 16px; font-size: 0.88rem; }
+      .acc-body { padding: 0 14px 14px; }
       .logo {
-        width: 78px;
-        height: 78px;
-        border-radius: 22px;
-        margin-bottom: 14px;
+        width: 84px;
+        height: 84px;
+        border-radius: 20px;
+        margin-bottom: 12px;
         font-size: 2rem;
       }
       h1 { font-size: 1.6rem; }
       .lead { font-size: 0.88rem; margin-bottom: 18px; }
       .btn { padding: 14px 16px; font-size: 0.92rem; }
-      .provider-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-      }
-      .badges {
-        justify-content: flex-start;
-        max-width: 100%;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .card { animation: none; }
-      .btn { transition: none; }
+      .card, .accordion { animation: none; }
+      .btn, .chev { transition: none; }
     }
   </style>
 </head>
@@ -429,7 +449,7 @@
   <main class="card">
     <div class="logo" aria-hidden="true">
       P
-      <img src="asset/logo.png" alt="" onerror="this.remove()" />
+      <img src="https://raw.githubusercontent.com/troublescope/PagerPlugin/main/asset/logo.png" alt="PagerOne Logo" onerror="this.remove()" />
     </div>
 
     <h1>PagerOne</h1>
@@ -459,23 +479,32 @@
     </nav>
   </main>
 
-  <section class="card info-card" aria-label="Providers and Changelog">
-    <div class="info-header">
-      <div class="tabs" role="tablist" aria-label="Documentation sections">
-        <button class="tab active" type="button" role="tab" aria-selected="true" data-info="providers" onclick="setInfoTab('providers')">Providers <span id="provider-count"></span></button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-info="changelog" onclick="setInfoTab('changelog')">Changelog</button>
-      </div>
-    </div>
-
-    <div class="panel active" id="panel-providers" role="tabpanel">
+  <details class="accordion" id="acc-providers">
+    <summary>
+      <span>Providers</span>
+      <span class="acc-meta">
+        <span id="provider-count"></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </summary>
+    <div class="acc-body">
       <input class="search-input" id="provider-search" type="search" placeholder="Filter providers..." aria-label="Filter providers" oninput="filterProviders(this.value)" />
       <div id="providers-content"><p class="status-msg">Loading providers...</p></div>
     </div>
+  </details>
 
-    <div class="panel" id="panel-changelog" role="tabpanel">
+  <details class="accordion" id="acc-changelog">
+    <summary>
+      <span>Changelog</span>
+      <span class="acc-meta">
+        <span id="changelog-latest"></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </summary>
+    <div class="acc-body">
       <div id="changelog-content"><p class="status-msg">Loading changelog...</p></div>
     </div>
-  </section>
+  </details>
 
   <script>
     var RAW_BASE = "https://raw.githubusercontent.com/troublescope/PagerPlugin/main/";
@@ -502,16 +531,6 @@
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-selected", active ? "true" : "false");
       });
-    }
-
-    function setInfoTab(tab) {
-      document.querySelectorAll("[data-info]").forEach(function (btn) {
-        var active = btn.getAttribute("data-info") === tab;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      document.getElementById("panel-providers").classList.toggle("active", tab === "providers");
-      document.getElementById("panel-changelog").classList.toggle("active", tab === "changelog");
     }
 
     var params = new URLSearchParams(window.location.search);
@@ -580,7 +599,8 @@
         });
         if (!items.length) return;
         visibleCount += items.length;
-        html += '<div class="cat-title"><span>' + esc(cat.title) + '</span><span>' + items.length + '</span></div>';
+        html += '<details class="cat-group"' + (q ? ' open' : '') + '>';
+        html += '<summary><span>' + esc(cat.title) + '</span><span>' + items.length + '</span></summary>';
         html += '<div class="provider-list">';
         items.forEach(function (item) {
           html += '<div class="provider-row">';
@@ -593,7 +613,7 @@
           });
           html += '</div></div>';
         });
-        html += '</div>';
+        html += '</div></details>';
       });
 
       container.innerHTML = visibleCount ? html : '<p class="status-msg">No matching providers.</p>';
@@ -628,7 +648,7 @@
             total++;
           });
           parsedCategories = cats;
-          document.getElementById("provider-count").textContent = "(" + total + ")";
+          document.getElementById("provider-count").textContent = total + " active";
           renderProviders("");
         })
         .catch(function () {
@@ -643,6 +663,7 @@
         .then(function (md) {
           var html = "";
           var inList = false;
+          var latestDate = "";
           function closeList() {
             if (inList) { html += "</ul>"; inList = false; }
           }
@@ -650,7 +671,9 @@
             var h2 = line.match(/^##\s+\[?([^\]]+)\]?/);
             if (h2) {
               closeList();
-              html += '<h2 class="cl-date">' + esc(h2[1].trim()) + '</h2>';
+              var d = h2[1].trim();
+              if (!latestDate) latestDate = d;
+              html += '<h2 class="cl-date">' + esc(d) + '</h2>';
               return;
             }
             var h3 = line.match(/^###\s+(.+)/);
@@ -666,6 +689,7 @@
             }
           });
           closeList();
+          if (latestDate) document.getElementById("changelog-latest").textContent = latestDate;
           document.getElementById("changelog-content").innerHTML =
             html || '<p class="status-msg">No changelog entries found.</p>';
         })
