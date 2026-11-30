@@ -14,14 +14,19 @@
     :root {
       color-scheme: dark;
       --bg: #050507;
-      --surface: #050507;
-      --surface-2: #0c0c10;
-      --line: #1b1b22;
+      --surface: #07070b;
+      --surface-2: #0e0e14;
+      --line: #1e1e28;
+      --line-hi: rgba(255, 255, 255, 0.14);
       --text: #ffffff;
       --muted: #8c8c96;
       --accent: #ffffff;
       --accent-ink: #050507;
       --accent-soft: rgba(255, 255, 255, 0.08);
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-card: clamp(24px, 6vw, 32px);
+      --r-panel: clamp(18px, 4.5vw, 22px);
+      --r-pill: 999px;
     }
     * {
       box-sizing: border-box;
@@ -37,15 +42,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: clamp(10px, 2.5vw, 14px);
       padding:
-        max(24px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(28px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
-      background: var(--bg);
+        max(clamp(16px, 4vw, 28px), env(safe-area-inset-top))
+        max(clamp(12px, 3vw, 20px), env(safe-area-inset-right))
+        max(clamp(22px, 5vw, 34px), env(safe-area-inset-bottom))
+        max(clamp(12px, 3vw, 20px), env(safe-area-inset-left));
+      background:
+        radial-gradient(640px circle at 50% -10%, rgba(255, 255, 255, 0.055), transparent 65%),
+        var(--bg);
       color: var(--text);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -54,12 +62,19 @@
       width: 100%;
       max-width: 440px;
       min-width: 0;
-      padding: 34px 26px 24px;
+      container-type: inline-size;
+      padding: clamp(24px, 6vw, 34px) clamp(18px, 5vw, 26px) clamp(20px, 5vw, 24px);
       text-align: center;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 32px;
-      animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      border-top-color: var(--line-hi);
+      border-radius: var(--r-card);
+      animation: rise 0.65s var(--ease-fluid) both;
+    }
+    @supports (padding: 1cqi) {
+      .card {
+        padding: clamp(24px, 7cqi, 34px) clamp(18px, 6cqi, 26px) clamp(20px, 5.5cqi, 24px);
+      }
     }
     @keyframes rise {
       from { opacity: 0; transform: translateY(16px) scale(0.985); }
@@ -69,17 +84,24 @@
     /* Seamless logo matching #050507 */
     .logo {
       position: relative;
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 16px;
+      width: clamp(76px, 20vw, 96px);
+      height: clamp(76px, 20vw, 96px);
+      margin: 0 auto clamp(12px, 3.5vw, 16px);
       display: grid;
       place-items: center;
-      border-radius: 24px;
+      border-radius: calc(var(--r-card) - 10px);
       background: var(--surface);
       color: var(--text);
-      font-size: 2.4rem;
+      font-size: clamp(1.9rem, 5vw, 2.4rem);
       font-weight: 800;
       overflow: hidden;
+    }
+    @supports (width: 1cqi) {
+      .logo {
+        width: clamp(76px, 22cqi, 96px);
+        height: clamp(76px, 22cqi, 96px);
+        margin-bottom: clamp(12px, 4cqi, 16px);
+      }
     }
     .logo img {
       position: absolute;
@@ -91,16 +113,23 @@
 
     h1 {
       margin: 0 0 8px;
-      font-size: 1.9rem;
+      font-size: clamp(1.5rem, 1.15rem + 2.2vw, 1.95rem);
       font-weight: 800;
       letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    @supports (font-size: 1cqi) {
+      h1 {
+        font-size: clamp(1.5rem, 1.1rem + 2.4cqi, 1.95rem);
+      }
     }
     .lead {
-      margin: 0 auto 22px;
+      margin: 0 auto clamp(18px, 5vw, 22px);
       max-width: 32ch;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: clamp(0.86rem, 0.82rem + 0.4vw, 0.94rem);
       line-height: 1.55;
+      text-wrap: pretty;
     }
 
     /* Segmented toggle */
@@ -112,14 +141,14 @@
       margin-bottom: 16px;
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: var(--r-pill);
     }
     .tab {
       padding: 10px 12px;
       background: transparent;
       color: var(--muted);
       border: 0;
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       font: inherit;
       font-weight: 700;
       font-size: 0.84rem;
@@ -133,28 +162,55 @@
       color: var(--text);
     }
 
-    /* Pill button */
+    /* Primary action button */
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 15px 20px;
+      padding: clamp(13px, 3.5vw, 15px) clamp(16px, 4vw, 20px);
       background: var(--accent);
       color: var(--accent-ink);
       font: inherit;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: clamp(0.9rem, 0.86rem + 0.35vw, 0.96rem);
       text-decoration: none;
-      border-radius: 999px;
-      box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+      border-radius: var(--r-pill);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
       touch-action: manipulation;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.25s var(--ease-fluid), box-shadow 0.25s var(--ease-fluid);
     }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 0 56px rgba(255, 255, 255, 0.18); }
-    .btn:active { transform: scale(0.98); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 44px rgba(255, 255, 255, 0.16); }
+    .btn:active { transform: scale(0.985); }
     .btn svg { width: 19px; height: 19px; flex: none; }
+
+    .install-meta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 5px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .install-meta strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .install-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      flex: none;
+    }
 
     .divider {
       margin: 20px 0 12px;
@@ -168,10 +224,10 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
-      padding: 6px 6px 6px 16px;
+      padding: 6px 6px 6px 14px;
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: var(--r-pill);
     }
     .url-box code {
       flex: 1;
@@ -186,17 +242,24 @@
     }
     .copy-btn {
       flex: none;
-      padding: 9px 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
       background: var(--accent-soft);
       color: var(--text);
       border: 0;
-      border-radius: 999px;
-      font: inherit;
-      font-weight: 700;
-      font-size: 0.8rem;
+      border-radius: var(--r-pill);
       cursor: pointer;
       touch-action: manipulation;
       transition: background 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
     }
     .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
     .copy-btn.done { background: var(--accent); color: var(--accent-ink); }
@@ -217,22 +280,124 @@
       font-size: 0.8rem;
       font-weight: 500;
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       touch-action: manipulation;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
     .links a:hover { color: var(--text); border-color: #555; }
+
+    /* Repository & community card */
+    .repo-card {
+      width: 100%;
+      max-width: 440px;
+      min-width: 0;
+      container-type: inline-size;
+      padding: clamp(16px, 4.5vw, 20px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top-color: var(--line-hi);
+      border-radius: var(--r-panel);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: rise 0.65s var(--ease-fluid) 0.04s both;
+    }
+    .repo-card > header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .repo-card > header h2 {
+      margin: 0;
+      font-size: clamp(0.88rem, 0.84rem + 0.35vw, 0.96rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-wrap: balance;
+    }
+    .star-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      color: #fbbf24;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .repo-card > p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+    .repo-card > footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 42px;
+      padding: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      color: var(--text);
+      text-decoration: none;
+      touch-action: manipulation;
+      transition: transform 0.22s var(--ease-fluid), background 0.22s var(--ease-fluid), border-color 0.22s var(--ease-fluid);
+    }
+    .pill-link:hover {
+      transform: translateY(-2px);
+      background: var(--accent-soft);
+      border-color: #666;
+    }
+    .pill-link:active {
+      transform: scale(0.95);
+    }
+    .pill-link svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
 
     /* Collapsible accordions */
     .accordion {
       width: 100%;
       max-width: 440px;
       min-width: 0;
+      container-type: inline-size;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 22px;
+      border-top-color: var(--line-hi);
+      border-radius: var(--r-panel);
       overflow: hidden;
-      animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both;
+      animation: rise 0.65s var(--ease-fluid) 0.06s both;
+    }
+    .accordion::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    .accordion:not([open])::details-content {
+      block-size: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion::details-content {
+        transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out, display 0.28s ease-in-out;
+        transition-behavior: allow-discrete;
+      }
     }
     .accordion > summary {
       list-style: none;
@@ -272,12 +437,12 @@
 
     .search-input {
       width: 100%;
-      padding: 10px 16px;
+      padding: 10px 14px;
       margin: 14px 0 10px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       font: inherit;
       font-size: 0.85rem;
       outline: none;
@@ -296,7 +461,7 @@
     .cat-group {
       margin-top: 10px;
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: max(10px, calc(var(--r-panel) - 8px));
       background: var(--surface-2);
       overflow: hidden;
     }
@@ -349,7 +514,7 @@
     }
     .badge {
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       font-size: 0.68rem;
       font-weight: 700;
       background: var(--accent-soft);
@@ -406,42 +571,30 @@
       color: #ededed;
     }
 
+    /* Guidance list */
+    .guide-list {
+      margin: 14px 0 4px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guide-list li {
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: #d4d4d8;
+    }
+    .guide-list li strong { color: var(--text); }
+    .guide-list a { color: var(--text); font-weight: 600; }
+
     a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
-    @media (max-width: 480px) {
-      body {
-        padding:
-          max(14px, env(safe-area-inset-top))
-          max(12px, env(safe-area-inset-right))
-          max(22px, env(safe-area-inset-bottom))
-          max(12px, env(safe-area-inset-left));
-        gap: 10px;
-      }
-      .card {
-        padding: 26px 18px 20px;
-        border-radius: 24px;
-      }
-      .accordion { border-radius: 18px; }
-      .accordion > summary { padding: 14px 16px; font-size: 0.88rem; }
-      .acc-body { padding: 0 14px 14px; }
-      .logo {
-        width: 84px;
-        height: 84px;
-        border-radius: 20px;
-        margin-bottom: 12px;
-        font-size: 2rem;
-      }
-      h1 { font-size: 1.6rem; }
-      .lead { font-size: 0.88rem; margin-bottom: 18px; }
-      .btn { padding: 14px 16px; font-size: 0.92rem; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .card, .accordion { animation: none; }
-      .btn, .chev { transition: none; }
+      .card, .repo-card, .accordion { animation: none; }
+      .btn, .chev, .pill-link { transition: none; }
     }
   </style>
 </head>
@@ -460,24 +613,72 @@
       <button class="tab" type="button" role="tab" aria-selected="false" data-flavor="nsfw" onclick="setFlavor('nsfw')">NSFW (18+)</button>
     </div>
 
-    <a class="btn" id="install-btn" href="cloudstreamrepo://raw.githubusercontent.com/troublescope/PagerPlugin/main/repo.json">
+    <a class="btn" id="install-btn" href="cloudstreamrepo://raw.githubusercontent.com/troublescope/PagerPlugin/main/repo.json" onclick="trackInstallClick()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
       <span id="install-label">Install Regular in CloudStream3</span>
     </a>
+
+    <div class="install-meta" aria-live="polite">
+      <span class="install-dot" aria-hidden="true"></span>
+      <span><strong id="install-count">--</strong> installs</span>
+    </div>
 
     <p class="divider">Or paste this URL in CloudStream3 under Settings &gt; Extensions</p>
 
     <div class="url-box">
       <code id="repo-url">https://raw.githubusercontent.com/troublescope/PagerPlugin/main/repo.json</code>
-      <button class="copy-btn" type="button" onclick="copyRepoUrl(this)">Copy</button>
+      <button class="copy-btn" type="button" onclick="copyRepoUrl(this)" aria-label="Copy repository URL" title="Copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
     </div>
 
     <nav class="links" aria-label="Project">
-      <a href="https://github.com/troublescope/PagerPlugin/blob/main/README.md">README</a>
-      <a href="https://github.com/troublescope/PagerPlugin/blob/main/PROVIDERS.md">Providers</a>
-      <a href="https://github.com/troublescope/PagerPlugin/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/troublescope/PagerPlugin/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+      <a href="https://github.com/troublescope/PagerPlugin/blob/main/PROVIDERS.md" target="_blank" rel="noopener noreferrer">Providers</a>
+      <a href="https://github.com/troublescope/PagerPlugin/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+      <a href="https://t.me/deltaDiscuss" target="_blank" rel="noopener noreferrer">Telegram</a>
     </nav>
   </main>
+
+  <article class="repo-card" aria-labelledby="repo-title">
+    <header>
+      <h2 id="repo-title">PagerOne Repository</h2>
+      <span class="star-pill" aria-label="GitHub stars">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span id="repo-stars">--</span>
+      </span>
+    </header>
+    <p>Modular CloudStream3 extensions repository for Indonesian anime, movie, drama, and 18+ streaming providers. Built and maintained openly on GitHub.</p>
+    <footer>
+      <a class="pill-link" href="https://github.com/troublescope/PagerPlugin" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub" title="Star on GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </a>
+      <a class="pill-link" href="https://t.me/deltaDiscuss" target="_blank" rel="noopener noreferrer" aria-label="Join Telegram" title="Join Telegram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5L2 12.5l7 1M21 5l-2.5 15L9 13.5M21 5L9 13.5m0 0V19l3.25-3.25"/></svg>
+      </a>
+      <a class="pill-link" href="https://github.com/recloudstream/cloudstream/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download CloudStream3" title="Download CloudStream3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+      </a>
+    </footer>
+  </article>
+
+  <details class="accordion" id="acc-guidance">
+    <summary>
+      <span>Guidance</span>
+      <span class="acc-meta">
+        <span>How to install</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </summary>
+    <div class="acc-body">
+      <ol class="guide-list">
+        <li>Download and install <strong>CloudStream3</strong> (<a href="https://github.com/recloudstream/cloudstream/releases/latest" target="_blank" rel="noopener noreferrer">Latest APK Release</a>) on your Android device.</li>
+        <li>Choose <strong>Regular</strong> or <strong>NSFW (18+)</strong> above, then tap <strong>Install in CloudStream3</strong> for one-tap setup.</li>
+        <li>Or tap <strong>Copy</strong> on the repository URL and paste it inside <strong>CloudStream3 → Settings → Extensions → Add repository</strong>.</li>
+        <li>Open the added <strong>PagerOne</strong> repository and install the providers you want. Need help? Ask in <a href="https://t.me/deltaDiscuss" target="_blank" rel="noopener noreferrer">t.me/deltaDiscuss</a>.</li>
+      </ol>
+    </div>
+  </details>
 
   <details class="accordion" id="acc-providers">
     <summary>
@@ -536,13 +737,18 @@
     var params = new URLSearchParams(window.location.search);
     setFlavor(params.get("repo") === "nsfw" ? "nsfw" : "regular");
 
+    var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    var CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+
     function copyRepoUrl(btn) {
       var text = document.getElementById("repo-url").textContent;
       function done() {
-        btn.textContent = "Copied";
+        btn.innerHTML = CHECK_ICON;
+        btn.setAttribute("aria-label", "Copied");
         btn.classList.add("done");
         setTimeout(function () {
-          btn.textContent = "Copy";
+          btn.innerHTML = COPY_ICON;
+          btn.setAttribute("aria-label", "Copy repository URL");
           btn.classList.remove("done");
         }, 1500);
       }
@@ -699,8 +905,60 @@
         });
     }
 
+    var COUNTER_BASE = "https://api.counterapi.dev/v1/troublescope-pagerplugin/installs";
+    var REPO_API_URL = "https://api.github.com/repos/troublescope/PagerPlugin";
+    var LOCAL_COUNT_KEY = "pagerone_install_count";
+    var currentInstallCount = 0;
+
+    function formatCount(n) {
+      return typeof n === "number" && !isNaN(n) ? new Intl.NumberFormat().format(n) : "--";
+    }
+
+    function setInstallCount(n) {
+      if (typeof n !== "number" || isNaN(n)) return;
+      currentInstallCount = n;
+      document.getElementById("install-count").textContent = formatCount(n);
+      try { localStorage.setItem(LOCAL_COUNT_KEY, String(n)); } catch (e) {}
+    }
+
+    function loadInstallCount() {
+      try {
+        var cached = Number(localStorage.getItem(LOCAL_COUNT_KEY));
+        if (cached > 0) setInstallCount(cached);
+      } catch (e) {}
+      fetch(COUNTER_BASE, { priority: "low" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          if (typeof data.count === "number") setInstallCount(data.count);
+        })
+        .catch(function () {});
+    }
+
+    function trackInstallClick() {
+      setInstallCount(currentInstallCount + 1);
+      fetch(COUNTER_BASE + "/up", { priority: "low", keepalive: true })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          if (typeof data.count === "number") setInstallCount(data.count);
+        })
+        .catch(function () {});
+    }
+
+    function loadRepoStars() {
+      fetch(REPO_API_URL, { priority: "low" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          if (typeof data.stargazers_count === "number") {
+            document.getElementById("repo-stars").textContent = formatCount(data.stargazers_count);
+          }
+        })
+        .catch(function () {});
+    }
+
     loadProviders();
     loadChangelog();
+    loadInstallCount();
+    loadRepoStars();
   </script>
 </body>
 </html>
