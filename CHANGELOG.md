@@ -2,6 +2,19 @@
 
 All notable changes to PagerOne providers and repository configuration are documented in this file.
 
+## [2026-11-30]
+### Added
+- Separated **Regular** (`repo.json` → `plugins.json`) and **NSFW** (`repo-nsfw.json` → `plugins-nsfw.json`) builds via `-PbuildFlavor=all|regular|nsfw` in `settings.gradle.kts` and `.github/workflows/build.yml`.
+
+### Changed
+- **CinejoyProvider**: Added HLS master playlist audio track detection & language badges (`EN Dub`, `JA Orig`, etc.), normalized subtitle language labels, relaxed embed check, and bumped version to `5`.
+- **GfyMultimedxProvider**: Fixed `getMainPage()` selector (`a.web-media-link`) to exclude hero CTA buttons, added `a.result-card` parsing in `search()`, deduplicated/sorted episodes, and bumped version to `2`.
+- **`:common` & Providers**: Populated `Episode.episode` (and `season` where applicable) and sorted episodes in `BaseAnimeStream`, `BaseDooPlay`, `AnichinProvider` (v7), `AnimeXinProvider` (v4), and `HotLeakProvider` (v2) so CloudStream3's **Next Episode** button works.
+- **Install Page (`docs/index.html`)**: Redesigned mobile-friendly layout with seamless `#050507` background matching the PagerOne logo, Regular/NSFW edition toggle, removed auto-redirect, and added collapsible **Providers** & **Changelog** sections.
+
+### Removed
+- **SemiRebahinProvider**: Dropped from repository.
+
 ## [2026-11-29]
 ### Added
 - **`:common`**: Added `Odysee` extractor (`odysee.com` / `player.odycdn.com`) and VidHide mirror extractors (`vidhidepro.com`, `vidhidevip.com`, `vidhidepre.com`, `dhtpre.com`, `peytonepre.com`, `smoothpre.com`, `movearnpre.com`) in `registerAnimeExtractors()`, plus `Playmogo` registration.
