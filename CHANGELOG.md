@@ -3,6 +3,9 @@
 All notable changes to PagerOne providers and repository configuration are documented in this file.
 
 ## [2026-12-05]
+### Added
+- **NartoDramaProvider** (`v1`): Added the Indonesian Narto Drama catalog, AnyReel rows, paginated search, and numbered episodes. The **Buka di Browser (Narto Drama)** action opens the official watch page so viewers can complete the site's playback consent there.
+
 ### Changed
 - Expanded website-backed home rows across 18 providers, including release and popularity filters, genres, regional archives, and curated homepage panels. See [PROVIDERS.md](PROVIDERS.md#home-screen-refresh) for coverage and verification gaps.
 - Added shared home pagination helpers. Catalog rows follow the site's pager or API metadata; CA3D and YunshanID page through the catalog returned by the site. Fixed panels stop without repeating page one.

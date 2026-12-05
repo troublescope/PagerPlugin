@@ -1,6 +1,6 @@
 # PagerOne Providers
 
-Total active providers: **32**
+Total active providers: **33**
 
 ## Anime & Donghua
 
@@ -33,8 +33,11 @@ Total active providers: **32**
 | **LK21Provider** | `id` | `TvSeries`, `Movie` |
 | **LayarAsiaProvider** | `id` | `Movie`, `TvSeries`, `AsianDrama` |
 | **MovieBoxProvider** | `id` | `Anime`, `Movie`, `TvSeries` |
+| **NartoDramaProvider** | `id` | `TvSeries`, `Movie`, `Others`¹ |
 | **PaheProvider** | `id` | `Movie`, `TvSeries` |
 | **PusatFilmProvider** | `id` | `Movie`, `TvSeries` |
+
+¹ Narto Drama includes the AnyReel catalog. Long-press an episode (or open the film's play options) and select **Buka di Browser (Narto Drama)**. Playback stays on the site, which handles its own consent and access requirements. Search items without a format from the site are marked `Others` until the detail page identifies the format.
 
 ## NSFW
 
@@ -51,7 +54,7 @@ Total active providers: **32**
 
 ## Home-screen refresh
 
-The refresh updates **18 of 32** providers. Rows use public catalog listings, site filters, or the site's own homepage panels.
+The refresh updated **18 of the 32 providers available at the time**. Rows use public catalog listings, site filters, or the site's own homepage panels.
 
 | Providers | Home-screen changes |
 | :--- | :--- |
