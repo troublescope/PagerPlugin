@@ -2,6 +2,13 @@
 
 All notable changes to PagerOne providers and repository configuration are documented in this file.
 
+## [2026-12-05]
+### Changed
+- Expanded website-backed home rows across 18 providers, including release and popularity filters, genres, regional archives, and curated homepage panels. See [PROVIDERS.md](PROVIDERS.md#home-screen-refresh) for coverage and verification gaps.
+- Added shared home pagination helpers. Catalog rows follow the site's pager or API metadata; CA3D and YunshanID page through the catalog returned by the site. Fixed panels stop without repeating page one.
+- Updated home card selectors for Kuronime and Otakudesu, and restored Kuronime's episode list from the current detail layout. Movie formats use verified card badges where available.
+- Bumped Anichin to `8`, AnimeXin to `6`, Donghub, DramaId, Otakudesu, Pahe, PusatFilm, and Sokuja to `3`, and AnimeIndo, BlurayUFR, CA3D, Idlix, Kuramanime, Kuronime, LayarAsia, Nimegami, Oploverz, and YunshanID to `2`.
+
 ## [2026-11-30]
 ### Added
 - Separated **Regular** (`repo.json` → `plugins.json`) and **NSFW** (`repo-nsfw.json` → `plugins-nsfw.json`) builds via `-PbuildFlavor=all|regular|nsfw` in `settings.gradle.kts` and `.github/workflows/build.yml`.

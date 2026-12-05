@@ -48,3 +48,25 @@ Total active providers: **32**
 | **NekopoiProvider** | `id` | `NSFW` |
 | **SexTBProvider** | `en` | `NSFW` |
 | **SpankBangProvider** | `en` | `NSFW` |
+
+## Home-screen refresh
+
+The refresh updates **18 of 32** providers. Rows use public catalog listings, site filters, or the site's own homepage panels.
+
+| Providers | Home-screen changes |
+| :--- | :--- |
+| Anichin, AnimeXin, Donghub, Oploverz | Recently added titles, popularity, status and movie filters, and genre rows. Donghub keeps its native Popular Today panel. |
+| AnimeIndo, Otakudesu | Genre archives alongside the existing episode, movie, or status listings. |
+| Kuramanime, Nimegami, Sokuja | Latest updates, recent releases, and genres. Popularity comes from site sorting or Sokuja's weekly panel. |
+| Kuronime | Updated episode and anime archive cards for the current site layout. Episode links use the site's numbered episode list. Playback for the new layout is not verified. |
+| CA3D, YunshanID | Next pages from the catalog data already returned by the site. Short rows stop after the last item. |
+| DramaId, LayarAsia | Film, genre, and regional browsing. LayarAsia also has release, popularity, and status filters. |
+| BlurayUFR, Pahe | Genre archives and pagination from the site's catalog links. |
+| PusatFilm, Idlix | PusatFilm uses the site's recent episodes, new additions, and trending panels, plus movie, series, and genre archives. Idlix paginates its movie and series API lists independently. |
+
+Movie badges distinguish movie entries in Anichin, AnimeXin, Oploverz, and Kuramanime. DramaId uses its `FILM` badge; PusatFilm and Idlix use the site's movie and series paths or API lists. Provider type declarations are unchanged.
+
+### Verification still pending
+
+- GfyMultimedx, HotLeak, Javtiful, KissJAV, LK21, MissAV, MovieBox, SexTB, and SpankBang did not return a verifiable homepage catalog from the verification environment. Their home screens are unchanged.
+- Animasu's catalog now mixes movie and TV formats that do not fit its current anime-only home mapping. ArrowTV and Cinejoy keep their TMDB-based rows. Hanime and Nekopoi keep their existing rows because new listings or pagination could not be verified.
