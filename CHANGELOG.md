@@ -2,6 +2,9 @@
 
 All notable changes to PagerOne providers and repository configuration are documented in this file.
 
+## [2026-12-06]
+### Changed
+- **NartoDramaProvider** (`v2`): Implemented in-app playback. `loadLinks` now reads the watch page's embedded `episodeItemsRaw` payload and emits the site's HLS streams — local CDN media playlists for starshort titles (verified 720x1280 H.264 `-sd` renditions) and AnyReel VOD master playlists split into labelled 480/720/1080 variants. Dead playlists are skipped by preflight; **Buka di Browser (Narto Drama)** stays as a fallback action.
 ## [2026-12-05]
 ### Added
 - **NartoDramaProvider** (`v1`): Added the Indonesian Narto Drama catalog, AnyReel rows, paginated search, and numbered episodes. The **Buka di Browser (Narto Drama)** action opens the official watch page so viewers can complete the site's playback consent there.

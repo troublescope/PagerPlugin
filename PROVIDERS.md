@@ -37,7 +37,7 @@ Total active providers: **33**
 | **PaheProvider** | `id` | `Movie`, `TvSeries` |
 | **PusatFilmProvider** | `id` | `Movie`, `TvSeries` |
 
-¹ Narto Drama includes the AnyReel catalog. Long-press an episode (or open the film's play options) and select **Buka di Browser (Narto Drama)**. Playback stays on the site, which handles its own consent and access requirements. Search items without a format from the site are marked `Others` until the detail page identifies the format.
+¹ Narto Drama includes the AnyReel catalog. Episodes play in-app via the site's HLS streams (local CDN for starshort titles, AnyReel VOD master playlists for imported ones); **Buka di Browser (Narto Drama)** remains available as a fallback for titles that require the site's own consent flow. Search items without a format from the site are marked `Others` until the detail page identifies the format.
 
 ## NSFW
 
