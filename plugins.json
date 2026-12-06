@@ -1,0 +1,521 @@
+[
+    {
+        "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://anichin.club&size=%size%",
+        "fileHash": "sha256-28301144ddda924c2589bb32b1b87d50d1735923a7ba1d9d8808ec5db42355b0",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 134970,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 8,
+        "internalName": "AnichinProvider",
+        "description": "Anichin \u2014 Streaming Donghua Subtitle Indonesia",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/AnichinProvider.cs3",
+        "name": "AnichinProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://animasuid.com&sz=%size%",
+        "fileHash": "sha256-df14dc1964e0d09267990c3e26f38b529c6b04bfcec16363ab385aad245a900a",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 142132,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "AnimeMovie",
+            "OVA",
+            "Anime"
+        ],
+        "version": 2,
+        "internalName": "AnimasuProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/AnimasuProvider.cs3",
+        "name": "AnimasuProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://anime-indo.lol&sz=%size%",
+        "fileHash": "sha256-00b52f02f5f25e5a21b184c1f0386da7d577b5172dd0b4e3bb733dbf58ca85e8",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 149388,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "AnimeMovie",
+            "OVA",
+            "Anime",
+            "Movie"
+        ],
+        "version": 3,
+        "internalName": "AnimeIndoProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/AnimeIndoProvider.cs3",
+        "name": "AnimeIndoProvider"
+    },
+    {
+        "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://animexin.dev&size=%size%",
+        "fileHash": "sha256-af9126531b4b9d49da6726090550e1e93de5e6256066693aab301ae410a0079a",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 135224,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 6,
+        "internalName": "AnimeXinProvider",
+        "description": "AnimeXin \u2014 Streaming Donghua Subtitle Indonesia & English",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/AnimeXinProvider.cs3",
+        "name": "AnimeXinProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://arrowtv.net&sz=%size%",
+        "fileHash": "sha256-afe7e7757b481cbd10cdaee536fb994033b511be32636bf2f34255d1ca418769",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 147188,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 2,
+        "internalName": "ArrowTVProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/ArrowTVProvider.cs3",
+        "name": "ArrowTVProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://blurayufr.site&sz=%size%",
+        "fileHash": "sha256-36d752bcaa4ea5a9bbf714444ebad631d2a3c40eac548cbb499ac534755145d4",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 134212,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 2,
+        "internalName": "BlurayUFRProvider",
+        "description": "BlurayUFR \u2014 Streaming Film & Series Subtitle Indonesia",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/BlurayUFRProvider.cs3",
+        "name": "BlurayUFRProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://ca3d.site&sz=%size%",
+        "fileHash": "sha256-d89e9578bf0cd5f31ddcc38e0865161266dc0e02a9e6e04f35138e6e8b4b1860",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 154145,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 2,
+        "internalName": "CA3DProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/CA3DProvider.cs3",
+        "name": "CA3DProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://cinejoy.pk&sz=%size%",
+        "fileHash": "sha256-2038be0649dcf8b3368ee9b304e3bc9291bd5c1a89e0f8a9221ff7efe7aeb396",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 170705,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 6,
+        "internalName": "CinejoyProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/CinejoyProvider.cs3",
+        "name": "CinejoyProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://donghive.vip&sz=%size%",
+        "fileHash": "sha256-ef36e237d8cd7c285f143ddc8b1ac16b4fb9570fc4855480f589764a9d30ecc8",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 149984,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 4,
+        "internalName": "DonghubProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/DonghubProvider.cs3",
+        "name": "DonghubProvider"
+    },
+    {
+        "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://dramaid.nimegami.id&size=%size%",
+        "fileHash": "sha256-06b80d6f91c5c339f6fc959baadfc151cbe22fc221bbadf01ddf2471b2b35277",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 147680,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "Movie"
+        ],
+        "version": 3,
+        "internalName": "DramaIdProvider",
+        "description": "DramaID \u2014 Streaming Drama Asia Subtitle Indonesia",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/DramaIdProvider.cs3",
+        "name": "DramaIdProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://gfymultimedx.online&sz=%size%",
+        "fileHash": "sha256-f281070234933be0e66537d747cee4ddff9ca0c1c9f26e3d97b96239742bb832",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 149430,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime"
+        ],
+        "version": 2,
+        "internalName": "GfyMultimedxProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/GfyMultimedxProvider.cs3",
+        "name": "GfyMultimedxProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://z3.idlixku.com&sz=%size%",
+        "fileHash": "sha256-a1ecc1ed9da01635a087a5c1a854740ff9d12400a9e1648ae888ef9b658a1326",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 187942,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 2,
+        "internalName": "IdlixProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/IdlixProvider.cs3",
+        "name": "IdlixProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://kuramanime.ink&sz=%size%",
+        "fileHash": "sha256-fb958599e4e656679d976a065a0d664bbd56ffee84bb19b9369db95dc9495ae2",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 150773,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "AnimeMovie",
+            "OVA",
+            "Anime"
+        ],
+        "version": 3,
+        "internalName": "KuramanimeProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/KuramanimeProvider.cs3",
+        "name": "KuramanimeProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://kuronime.sbs&sz=%size%",
+        "fileHash": "sha256-82dff0aed43f3e00b57606cf8e01f64140fc78bdb57f3b531cbf091677e0ef25",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 145537,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "AnimeMovie",
+            "OVA",
+            "Anime"
+        ],
+        "version": 3,
+        "internalName": "KuronimeProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/KuronimeProvider.cs3",
+        "name": "KuronimeProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://server-1.layar.asia&sz=%size%",
+        "fileHash": "sha256-a1635e4d912714c1c4b7fef7083bd218076d561ab5aacb35f1ce2cb9814f455b",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 159566,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 3,
+        "internalName": "LayarAsiaProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/LayarAsiaProvider.cs3",
+        "name": "LayarAsiaProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://tv9.nontondrama.my&sz=%size%",
+        "fileHash": "sha256-13f902c4e1757cc940011fc1b83fdd3657e9372eeed10adc5440620bad750944",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 161074,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "Movie"
+        ],
+        "version": 1,
+        "internalName": "LK21Provider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/LK21Provider.cs3",
+        "name": "LK21Provider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://themoviebox.org&sz=%size%",
+        "fileHash": "sha256-c671a8c05e045a943377d3c677cfea0fc13ed6ba8dc5bd9daf25db41c682beca",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 157424,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Anime",
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 1,
+        "internalName": "MovieBoxProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/MovieBoxProvider.cs3",
+        "name": "MovieBoxProvider"
+    },
+    {
+        "iconUrl": "https://narto-drama.com/favicon.ico",
+        "fileHash": "sha256-94084339b2c4983aa5bdb28f4b439d808dd9ed1c6b056ea358ba0386fd662667",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 160266,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "Movie",
+            "Others"
+        ],
+        "version": 2,
+        "internalName": "NartoDramaProvider",
+        "description": "Katalog drama pendek (termasuk AnyReel), film, dan serial. Streaming HLS langsung di aplikasi.",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/NartoDramaProvider.cs3",
+        "name": "NartoDramaProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://nimegami.id&sz=%size%",
+        "fileHash": "sha256-3699b4ed08bf6fdac6fc9777f04fd76cd1a3982cccffe47ded3e5578a37ab645",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 147713,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "AnimeMovie",
+            "OVA",
+            "Anime"
+        ],
+        "version": 2,
+        "internalName": "NimegamiProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/NimegamiProvider.cs3",
+        "name": "NimegamiProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://oploverz.ch&sz=%size%",
+        "fileHash": "sha256-0051273e1c11b6afafa7d07260903f75f4aa31e59c499d4a177e97dec90d255a",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 158894,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "AnimeMovie",
+            "OVA",
+            "Anime"
+        ],
+        "version": 2,
+        "internalName": "OploverzProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/OploverzProvider.cs3",
+        "name": "OploverzProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://otakudesu.blog&sz=%size%",
+        "fileHash": "sha256-26b1418bbd4329a81357e95f4d1c7756dd9cf3eed88e017a93511a0d8a7523c6",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 150102,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "AnimeMovie",
+            "OVA",
+            "Anime"
+        ],
+        "version": 4,
+        "internalName": "OtakudesuProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/OtakudesuProvider.cs3",
+        "name": "OtakudesuProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://pahe.ink&sz=%size%",
+        "fileHash": "sha256-92ed98b9036e215b148ce6ef47374ae6acd474b54b1f85a44d79258e8f599641",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 143810,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 4,
+        "internalName": "PaheProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/PaheProvider.cs3",
+        "name": "PaheProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://new1.pusatfilm21info.com&sz=%size%",
+        "fileHash": "sha256-5152d8d3b840067ced67619f37d04e4d1435c4c5b94c370321ead77557ae532d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 149584,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 3,
+        "internalName": "PusatFilmProvider",
+        "description": "PusatFilm \u2014 Streaming Film & Serial Subtitle Indonesia",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/PusatFilmProvider.cs3",
+        "name": "PusatFilmProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://x6.sokuja.uk&sz=%size%",
+        "fileHash": "sha256-eaf6863232255552c42afc20196dda407cf2579675c877c9e55f946a54723e35",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 150462,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "AnimeMovie",
+            "OVA",
+            "Anime"
+        ],
+        "version": 3,
+        "internalName": "SokujaProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/SokujaProvider.cs3",
+        "name": "SokujaProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://yunshanid.site&sz=%size%",
+        "fileHash": "sha256-0412430efd8c672d0ddc18b12e68c8a912456e1ef6bfcd5c2ae86f955f25dfc8",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 151387,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 2,
+        "internalName": "YunshanIDProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/YunshanIDProvider.cs3",
+        "name": "YunshanIDProvider"
+    }
+]
