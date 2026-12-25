@@ -2,6 +2,14 @@
 
 All notable changes to PagerOne providers and repository configuration are documented in this file.
 
+## [2026-12-25]
+### Changed
+- **KuramanimeProvider** (`v4`) now uses `v21.kuramanime.bet` for saved links and reads both JSON and plain-text stream tokens. Home and paginated search share the desktop catalog layout and its movie badges.
+- **LayarAsiaProvider** (`v4`) moves saved links to `server-2.layar.asia` and uses CloudStream's Cloudflare interceptor for site pages.
+- **MovieBoxProvider** (`v2`) expands the home screen from 3 to 17 rows using rankings and category filters. Pagination follows the API pager. The Anime genre and subject type distinguish anime films, anime series, and live-action titles.
+
+These changes adapt the December 20 updates from [nonton-indo](https://github.com/ExtremeBoyGG/nonton-indo/commits/main/) (#28, #29, #30).
+
 ## [2026-12-06]
 ### Changed
 - **NartoDramaProvider** (`v2`): Implemented in-app playback. `loadLinks` now reads the watch page's embedded `episodeItemsRaw` payload and emits the site's HLS streams — local CDN media playlists for starshort titles (verified 720x1280 H.264 `-sd` renditions) and AnyReel VOD master playlists split into labelled 480/720/1080 variants. Dead playlists are skipped by preflight; **Buka di Browser (Narto Drama)** stays as a fallback action.

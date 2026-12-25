@@ -12,7 +12,7 @@ Total active providers: **33**
 | **AnimeXinProvider** | `id` | `Anime`, `AnimeMovie` |
 | **CA3DProvider** | `id` | `Anime`, `AnimeMovie` |
 | **DonghubProvider** | `id` | `Anime`, `AnimeMovie` |
-| **KuramanimeProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
+| **KuramanimeProvider** | `id` | `Anime`, `AnimeMovie`, `OVA`² |
 | **KuronimeProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
 | **NimegamiProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
 | **OploverzProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
@@ -31,13 +31,17 @@ Total active providers: **33**
 | **GfyMultimedxProvider** | `id` | `Movie`, `TvSeries`, `Anime` |
 | **IdlixProvider** | `id` | `Movie`, `TvSeries` |
 | **LK21Provider** | `id` | `TvSeries`, `Movie` |
-| **LayarAsiaProvider** | `id` | `Movie`, `TvSeries`, `AsianDrama` |
-| **MovieBoxProvider** | `id` | `Anime`, `Movie`, `TvSeries` |
+| **LayarAsiaProvider** | `id` | `Movie`, `TvSeries`, `AsianDrama`² |
+| **MovieBoxProvider** | `id` | `Anime`, `AnimeMovie`, `Movie`, `TvSeries`³ |
 | **NartoDramaProvider** | `id` | `TvSeries`, `Movie`, `Others`¹ |
 | **PaheProvider** | `id` | `Movie`, `TvSeries` |
 | **PusatFilmProvider** | `id` | `Movie`, `TvSeries` |
 
 ¹ Narto Drama includes the AnyReel catalog. Episodes play in-app via the site's HLS streams (local CDN for starshort titles, AnyReel VOD master playlists for imported ones); **Buka di Browser (Narto Drama)** remains available as a fallback for titles that require the site's own consent flow. Search items without a format from the site are marked `Others` until the detail page identifies the format.
+
+² Kuramanime and LayarAsia open saved titles and episodes on their current domains. LayarAsia redirects to `server-2.layar.asia`, where the Cloudflare challenge still needs in-app verification.
+
+³ MovieBox has 10 rankings and 7 category rows. These include recent Korean, Chinese, Indonesian and Western releases, anime, popular films this year, Indonesian films, Thai and Japanese drama, Indonesian dubs and horror. The API's `Anime` genre identifies anime. For both anime and live-action titles, `subjectType` 1 indicates a film and 2 indicates a series.
 
 ## NSFW
 
@@ -71,5 +75,5 @@ Movie badges distinguish movie entries in Anichin, AnimeXin, Oploverz, and Kuram
 
 ### Verification still pending
 
-- GfyMultimedx, HotLeak, Javtiful, KissJAV, LK21, MissAV, MovieBox, SexTB, and SpankBang did not return a verifiable homepage catalog from the verification environment. Their home screens are unchanged.
+- GfyMultimedx, HotLeak, Javtiful, KissJAV, LK21, MissAV, SexTB, and SpankBang did not return a verifiable homepage catalog from the verification environment. Their home screens are unchanged.
 - Animasu's catalog now mixes movie and TV formats that do not fit its current anime-only home mapping. ArrowTV and Cinejoy keep their TMDB-based rows. Hanime and Nekopoi keep their existing rows because new listings or pagination could not be verified.
