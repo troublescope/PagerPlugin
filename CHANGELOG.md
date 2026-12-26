@@ -2,6 +2,15 @@
 
 All notable changes to PagerOne providers and repository configuration are documented in this file.
 
+## [2026-12-26]
+### Changed
+- Anichin v9 and AnimeXin v7 recognize direct media links and movie search badges. Oploverz v3 uses Android-compatible Base64 decoding and preserves movie types across listings, search and details.
+- ArrowTV v3 releases its WebView on cancellation and reports the playlist while subtitle lookup finishes. CA3D v3 and YunshanID v3 share their host resolvers.
+- GfyMultimedx v3 preserves numbers in titles. BlurayUFR v3 recognizes Episode, Ep and Eps labels.
+- Animasu v3, BlurayUFR v3, Donghub v5, Oploverz v3, Pahe v5, LK21 v2 and Nekopoi v2 support paginated search. MovieBox v6 serializes search terms as JSON and requests a single page per search call.
+- AnimeIndo v4, Kuronime v4, Otakudesu v5 and MissAV v3 encode special characters in search terms.
+- The CloudStream Gradle plugin is pinned to revision `32895aedb6`. CI runs unit tests before packaging. Documentation updates use a separate workflow.
+
 ## [2026-12-25]
 ### Changed
 - **KuramanimeProvider** (`v4`) now uses `v21.kuramanime.bet` for saved links and reads both JSON and plain-text stream tokens. Home and paginated search share the desktop catalog layout and its movie badges.

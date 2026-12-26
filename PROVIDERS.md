@@ -24,7 +24,7 @@ Total active providers: **33**
 
 | Provider | Language | Types |
 | :--- | :--- | :--- |
-| **ArrowTVProvider** | `id` | `Movie`, `TvSeries` |
+| **ArrowTVProvider** | `en` | `Movie`, `TvSeries` |
 | **BlurayUFRProvider** | `id` | `Movie`, `TvSeries` |
 | **CinejoyProvider** | `en` | `Movie`, `TvSeries` |
 | **DramaIdProvider** | `id` | `AsianDrama`, `Movie` |
@@ -55,6 +55,12 @@ Total active providers: **33**
 | **NekopoiProvider** | `id` | `NSFW` |
 | **SexTBProvider** | `en` | `NSFW` |
 | **SpankBangProvider** | `en` | `NSFW` |
+
+## Search and playback updates (2026-12-26)
+
+Animasu, BlurayUFR, Donghub, Oploverz, Pahe, MovieBox, LK21 and Nekopoi now request search results one page at a time. MovieBox follows the API pager. LK21 requests another page while the API returns results; its live pagination still needs verification.
+
+Anichin, AnimeXin and Oploverz use the Movie badge in search and on the home screen. Anichin and AnimeXin also accept direct HLS, MP4 and WebM sources from CDNs. ArrowTV submits playlists independently of subtitle completion.
 
 ## Home-screen refresh
 
