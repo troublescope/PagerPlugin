@@ -7,17 +7,17 @@ Total active providers: **33**
 | Provider | Language | Types |
 | :--- | :--- | :--- |
 | **AnichinProvider** | `id` | `Anime`, `AnimeMovie` |
-| **AnimasuProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
-| **AnimeIndoProvider** | `id` | `Anime`, `AnimeMovie`, `OVA`, `Movie` |
+| **AnimasuProvider** | `id` | `Anime`, `AnimeMovie`, `Cartoon`, `Movie`, `TvSeries`, `Others` |
+| **AnimeIndoProvider** | `id` | `AnimeMovie`, `Anime` |
 | **AnimeXinProvider** | `id` | `Anime`, `AnimeMovie` |
 | **CA3DProvider** | `id` | `Anime`, `AnimeMovie` |
 | **DonghubProvider** | `id` | `Anime`, `AnimeMovie` |
-| **KuramanimeProvider** | `id` | `Anime`, `AnimeMovie`, `OVA`² |
-| **KuronimeProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
-| **NimegamiProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
-| **OploverzProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
-| **OtakudesuProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
-| **SokujaProvider** | `id` | `Anime`, `AnimeMovie`, `OVA` |
+| **KuramanimeProvider** | `id` | `AnimeMovie`, `Anime`² |
+| **KuronimeProvider** | `id` | `Anime` |
+| **NimegamiProvider** | `id` | `AnimeMovie`, `Anime` |
+| **OploverzProvider** | `id` | `AnimeMovie`, `Anime` |
+| **OtakudesuProvider** | `id` | `Anime` |
+| **SokujaProvider** | `id` | `AnimeMovie`, `Anime` |
 | **YunshanIDProvider** | `id` | `Anime`, `AnimeMovie` |
 
 ## Movies, Series & Asian Drama
@@ -31,7 +31,7 @@ Total active providers: **33**
 | **GfyMultimedxProvider** | `id` | `Movie`, `TvSeries`, `Anime` |
 | **IdlixProvider** | `id` | `Movie`, `TvSeries` |
 | **LK21Provider** | `id` | `TvSeries`, `Movie` |
-| **LayarAsiaProvider** | `id` | `Movie`, `TvSeries`, `AsianDrama`² |
+| **LayarAsiaProvider** | `id` | `Movie`, `AsianDrama`² |
 | **MovieBoxProvider** | `id` | `Anime`, `AnimeMovie`, `Movie`, `TvSeries`³ |
 | **NartoDramaProvider** | `id` | `TvSeries`, `Movie`, `Others`¹ |
 | **PaheProvider** | `id` | `Movie`, `TvSeries` |
@@ -47,7 +47,7 @@ Total active providers: **33**
 
 | Provider | Language | Types |
 | :--- | :--- | :--- |
-| **HanimeProvider** | `id` | `NSFW` |
+| **HanimeProvider** | `en` | `NSFW` |
 | **HotLeakProvider** | `en` | `NSFW` |
 | **JavtifulProvider** | `en` | `NSFW` |
 | **KissJAVProvider** | `id` | `NSFW` |
@@ -55,6 +55,15 @@ Total active providers: **33**
 | **NekopoiProvider** | `id` | `NSFW` |
 | **SexTBProvider** | `en` | `NSFW` |
 | **SpankBangProvider** | `en` | `NSFW` |
+
+## Catalog and playback fixes (2026-12-27)
+
+All 33 providers received a version bump for shared code changes. The home sections are unchanged.
+
+- Animasu uses the Animation category and country links on each card or detail page. Japan maps to `Anime` or `AnimeMovie`, another listed country to `Cartoon`, and missing country data to `Others` for animation. Other titles use `Movie` or `TvSeries`. The TV path, episode badge or episode list identifies series.
+- AnimeIndo remembers entries from its anime movie archive. Donghub remembers cards marked Movie. Both can reuse the last 256 movie URLs on detail pages. A saved URL opened without this context can still default to `Anime`. Donghub returned HTTP 403 during verification.
+- CA3D and Hanime paginate cached search results. YunshanID shares a five-minute home catalog across rows and reuses the site's format for matching search IDs when available.
+- GfyMultimedx, LK21, Nimegami and Sokuja report playback success only when a video link reaches the callback. MovieBox stops after a valid empty search result. Donghub and Kuramanime stop following repeated episode pages.
 
 ## Search and playback updates (2026-12-26)
 
@@ -82,4 +91,4 @@ Movie badges distinguish movie entries in Anichin, AnimeXin, Oploverz, and Kuram
 ### Verification still pending
 
 - GfyMultimedx, HotLeak, Javtiful, KissJAV, LK21, MissAV, SexTB, and SpankBang did not return a verifiable homepage catalog from the verification environment. Their home screens are unchanged.
-- Animasu's catalog now mixes movie and TV formats that do not fit its current anime-only home mapping. ArrowTV and Cinejoy keep their TMDB-based rows. Hanime and Nekopoi keep their existing rows because new listings or pagination could not be verified.
+- Animasu's playback and search entries with incomplete metadata still need device checks. ArrowTV and Cinejoy keep their TMDB-based rows. Hanime and Nekopoi keep their existing rows because new listings or pagination could not be verified.

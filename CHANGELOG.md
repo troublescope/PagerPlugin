@@ -2,6 +2,17 @@
 
 All notable changes to PagerOne providers and repository configuration are documented in this file.
 
+## [2026-12-27]
+### Fixed
+- GfyMultimedx, LK21, Nimegami and Sokuja count emitted video links when reporting playback success. Nimegami and Sokuja share an episode data parser for saved links. Optional requests propagate cancellation, and Cinejoy limits simultaneous season requests to four.
+- Search and catalog pagination now match the requested filters. Donghub and Kuramanime stop on repeated episode pages. MovieBox skips ranking requests when a search returns no matches.
+- Animasu uses category, country and episode information to distinguish films, series and animation. AnimeIndo and Donghub retain recent movie labels on detail pages. Provider metadata now reflects the types each provider emits.
+- The installer displays clean type badges and labels its counter as install clicks. Hanime is listed in English.
+
+### Changed
+- All 33 provider versions increased by one for shared changes. CA3D and Hanime paginate cached searches, Sokuja encodes special characters, and YunshanID reuses its homepage catalog for five minutes.
+- Builds use a checksum-pinned CloudStream API and an explicit edition list. Pull requests run tests and metadata checks. Releases validate both manifests and their files, record the source revision and then sync documentation.
+
 ## [2026-12-26]
 ### Changed
 - Anichin v9 and AnimeXin v7 recognize direct media links and movie search badges. Oploverz v3 uses Android-compatible Base64 decoding and preserves movie types across listings, search and details.
@@ -23,7 +34,7 @@ These changes adapt the December 20 updates from [nonton-indo](https://github.co
 ### Changed
 - **NartoDramaProvider** (`v2`): Implemented in-app playback. `loadLinks` now reads the watch page's embedded `episodeItemsRaw` payload and emits the site's HLS streams — local CDN media playlists for starshort titles (verified 720x1280 H.264 `-sd` renditions) and AnyReel VOD master playlists split into labelled 480/720/1080 variants. Dead playlists are skipped by preflight; **Buka di Browser (Narto Drama)** stays as a fallback action.
 - **Codebase audit (see `ANALYSIS.md`)**: `loadLinks` in Animasu (`v2`), AnimeIndo (`v3`), Donghub (`v4`), Kuramanime (`v3`), Kuronime (`v3`), LayarAsia (`v3`), Otakudesu (`v4`), Pahe (`v4`), and `:common` `BaseDooPlay` now return whether any link was actually emitted instead of unconditional `true`, so CloudStream can fall back to other servers. Removed NPE-prone `!!` in ArrowTV (`v2`) and Cinejoy (`v6`).
-- **`:common` & CinejoyProvider** (`v6`): TMDB API key consolidated into the single `TmdbHelper.API_KEY`; Cinejoy no longer carries its own key (the retired key remains in git history/old artifacts — revoke at TMDB if desired). Verified with unit tests + `compileDebugKotlin` locally and on instabox.
+- **`:common` & CinejoyProvider** (`v6`): TMDB API key consolidated into the single `TmdbHelper.API_KEY`; Cinejoy no longer carries its own key (the retired key remains in git history/old artifacts — revoke at TMDB if desired). Verified with unit tests + `compileDebugKotlin` locally.
 ## [2026-12-05]
 ### Added
 - **NartoDramaProvider** (`v1`): Added the Indonesian Narto Drama catalog, AnyReel rows, paginated search, and numbered episodes. The **Buka di Browser (Narto Drama)** action opens the official watch page so viewers can complete the site's playback consent there.

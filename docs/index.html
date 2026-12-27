@@ -660,7 +660,7 @@
 
     <div class="install-meta" aria-live="polite">
       <span class="install-dot" aria-hidden="true"></span>
-      <span><strong id="install-count">--</strong> <span id="install-unit">installs</span></span>
+      <span><strong id="install-count">--</strong> <span id="install-unit">install clicks</span></span>
     </div>
 
     <p class="divider">Or paste this URL in CloudStream3 under Settings &gt; Extensions</p>
@@ -892,7 +892,7 @@
             if (cols[0] === "Provider" || cols[0].indexOf("---") !== -1) return;
             var name = cols[0].replace(/\*\*/g, "").trim();
             var lang = cols[1].replace(/`/g, "").trim();
-            var types = cols[2].split(",").map(function (t) { return t.replace(/`/g, "").trim(); }).filter(Boolean);
+            var types = cols[2].replace(/[¹²³⁰⁴-⁹]+$/g, "").split(",").map(function (t) { return t.replace(/`/g, "").trim(); }).filter(Boolean);
             current.items.push({ name: name, lang: lang, types: types });
             total++;
           });
@@ -961,7 +961,7 @@
       if (typeof n !== "number" || isNaN(n)) return;
       currentInstallCount = n;
       document.getElementById("install-count").textContent = formatCount(n);
-      document.getElementById("install-unit").textContent = n === 1 ? "install" : "installs";
+      document.getElementById("install-unit").textContent = n === 1 ? "install click" : "install clicks";
       try { localStorage.setItem(LOCAL_COUNT_KEY, String(n)); } catch (e) {}
     }
 
