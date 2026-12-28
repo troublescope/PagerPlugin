@@ -1,6 +1,6 @@
 # PagerOne Providers
 
-Total active providers: **33**
+Total active providers: **33** (25 regular and 8 NSFW)
 
 ## Anime & Donghua
 
@@ -24,7 +24,7 @@ Total active providers: **33**
 
 | Provider | Language | Types |
 | :--- | :--- | :--- |
-| **ArrowTVProvider** | `en` | `Movie`, `TvSeries` |
+| **ArrowTVProvider** | `en` | `Movie`, `TvSeries`⁴ |
 | **BlurayUFRProvider** | `id` | `Movie`, `TvSeries` |
 | **CinejoyProvider** | `en` | `Movie`, `TvSeries` |
 | **DramaIdProvider** | `id` | `AsianDrama`, `Movie` |
@@ -42,6 +42,8 @@ Total active providers: **33**
 ² Kuramanime and LayarAsia open saved titles and episodes on their current domains. LayarAsia redirects to `server-2.layar.asia`, where the Cloudflare challenge still needs in-app verification.
 
 ³ MovieBox has 10 rankings and 7 category rows. These include recent Korean, Chinese, Indonesian and Western releases, anime, popular films this year, Indonesian films, Thai and Japanese drama, Indonesian dubs and horror. The API's `Anime` genre identifies anime. For both anime and live-action titles, `subjectType` 1 indicates a film and 2 indicates a series.
+
+⁴ ArrowTV v5 checks Cinezo’s HLS playlist directly for movies and episodes. If that fails, the watch page can supply another playlist. ArrowTV skips failed requests and empty playlists.
 
 ## NSFW
 

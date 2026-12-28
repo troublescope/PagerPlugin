@@ -2,6 +2,10 @@
 
 All notable changes to PagerOne providers and repository configuration are documented in this file.
 
+## [2026-12-29]
+### Fixed
+- ArrowTV v5 checks Cinezo’s HLS stream before opening a WebView. If the player tries an unavailable stream, ArrowTV keeps looking for a valid playlist. Subtitle lookup still runs in parallel.
+
 ## [2026-12-27]
 ### Fixed
 - GfyMultimedx, LK21, Nimegami and Sokuja count emitted video links when reporting playback success. Nimegami and Sokuja share an episode data parser for saved links. Optional requests propagate cancellation, and Cinejoy limits simultaneous season requests to four.
