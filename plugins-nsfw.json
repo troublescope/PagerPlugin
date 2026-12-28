@@ -1,0 +1,168 @@
+[
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://hanime.tv&sz=%size%",
+        "fileHash": "sha256-400056cf5c87968d27629412e2fd1eafbaf026ba2c388a23bfa13f052e76d36f",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 166900,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "NSFW"
+        ],
+        "version": 2,
+        "internalName": "HanimeProvider",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/HanimeProvider.cs3",
+        "name": "HanimeProvider"
+    },
+    {
+        "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://hotleak.vip&size=%size%",
+        "fileHash": "sha256-767e42aeda9e95216c2f8bfb4fc2e74d3743935ea0b80e2ae687acb9f7248bb8",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 160416,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "kerimmkirac",
+            "Kraptor123",
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "NSFW"
+        ],
+        "version": 3,
+        "internalName": "HotLeakProvider",
+        "description": "HotLeak \u2014 Creator & Exclusive Videos (NSFW)",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/HotLeakProvider.cs3",
+        "name": "HotLeakProvider"
+    },
+    {
+        "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://javtiful.com&size=%size%",
+        "fileHash": "sha256-1ef6e230b391bfd2e463e1cf92186130d6f95a1d821ced10e9b8773b57ffabb4",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 165629,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "ByAyzen",
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "NSFW"
+        ],
+        "version": 2,
+        "internalName": "JavtifulProvider",
+        "description": "Javtiful \u2014 Streaming HD JAV Censored & Uncensored (NSFW)",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/JavtifulProvider.cs3",
+        "name": "JavtifulProvider"
+    },
+    {
+        "iconUrl": "https://kissjav.li/favicon.ico",
+        "fileHash": "sha256-9c05d891647041fd1f1623c1e63ca26e48e9cb8cf2d030ca525e939302da136d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 159433,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "NSFW"
+        ],
+        "version": 3,
+        "internalName": "KissJAVProvider",
+        "description": "KissJAV \u2014 Streaming JAV, FC2PPV & Korean Adult Video (NSFW)",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/KissJAVProvider.cs3",
+        "name": "KissJAVProvider"
+    },
+    {
+        "iconUrl": "https://missav.ws/missav/logo-square.png",
+        "fileHash": "sha256-01625f79652c92ee2db1c9f9668bd4469cb28657eacf21e3630538846fb2930e",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 158148,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "ByAyzen",
+            "Kraptor123",
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "NSFW"
+        ],
+        "version": 4,
+        "internalName": "MissAVProvider",
+        "description": "MissAV \u2014 Streaming JAV & Konten Dewasa Subtitle Indonesia (NSFW)",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/MissAVProvider.cs3",
+        "name": "MissAVProvider"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=https://nekopoi.care&sz=%size%",
+        "fileHash": "sha256-08be9cc191f95f6c1b4ecfcd315f053a20246e7d17d8d2b0aec655d06f40ba15",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 161247,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "NSFW"
+        ],
+        "version": 3,
+        "internalName": "NekopoiProvider",
+        "description": "Nekopoi \u2014 Streaming Hentai & JAV Subtitle Indonesia (NSFW)",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/NekopoiProvider.cs3",
+        "name": "NekopoiProvider"
+    },
+    {
+        "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://sextb.net&size=%size%",
+        "fileHash": "sha256-bfbd32b6185e3dd25177740471117e2f6d69026d3131cff7f885805bec834583",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 167811,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "ByAyzen",
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "NSFW"
+        ],
+        "version": 2,
+        "internalName": "SexTBProvider",
+        "description": "SexTB \u2014 Streaming JAV HD, English Subtitle & Uncensored (NSFW)",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/SexTBProvider.cs3",
+        "name": "SexTBProvider"
+    },
+    {
+        "iconUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://spankbang.com&size=%size%",
+        "fileHash": "sha256-84a1013a4692607cceef97fa4be3e1b71527dabec84edce15805f512c08dcfb9",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/troublescope/PagerPlugin",
+        "fileSize": 159777,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "ByAyzen",
+            "PagerOne"
+        ],
+        "tvTypes": [
+            "NSFW"
+        ],
+        "version": 2,
+        "internalName": "SpankBangProvider",
+        "description": "SpankBang \u2014 Streaming HD Adult Videos & JAV (NSFW)",
+        "url": "https://raw.githubusercontent.com/troublescope/PagerPlugin/builds/SpankBangProvider.cs3",
+        "name": "SpankBangProvider"
+    }
+]
